@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر ابتكارات المربعات الهندسية - صالح</title>
+    <meta name="description" content="Discover how abstract geometric art transforms from a flat 2D canvas into immersive 3D digital tunnels using AI. An interactive playground for students to master visual perspective and coding.">
+    <style>
+        /* إعداد الخلفية البنفسجية الساطعة من فكرتك */
+        body {
+            background-color: #6222ff;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        p.intro {
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+
+        .art-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .art-card h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.25rem;
+            color: #fff;
+            border-bottom: 3px solid #ff7b00;
+            padding-bottom: 8px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* نظام توليد المربعات المتداخلة برمجياً بناءً على رسمك الأصلي */
+        .square-generator {
+            width: 260px;
+            height: 260px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* تتابع الألوان الدقيق من لوحتك */
+        .layer-1 { width: 100%; height: 100%; background: #ff7b00; display:flex; justify-content:center; align-items:center; } 
+        .layer-2 { width: 92%; height: 92%; background: #331166; display:flex; justify-content:center; align-items:center; }  
+        .layer-3 { width: 84%; height: 84%; background: #0033aa; display:flex; justify-content:center; align-items:center; }  
+        .layer-4 { width: 76%; height: 76%; background: #665511; display:flex; justify-content:center; align-items:center; }  
+        .layer-5 { width: 68%; height: 68%; background: #cc33aa; display:flex; justify-content:center; align-items:center; }  
+        .layer-6 { width: 60%; height: 60%; background: #555555; display:flex; justify-content:center; align-items:center; }  
+        .layer-7 { width: 52%; height: 52%; background: #114422; display:flex; justify-content:center; align-items:center; }  
+        .layer-8 { width: 44%; height: 44%; background: #cc2211; display:flex; justify-content:center; align-items:center; }  
+        .layer-9 { width: 36%; height: 36%; background: #0066cc; display:flex; justify-content:center; align-items:center; }  
+        .layer-10 { width: 28%; height: 28%; background: #ffff00; box-shadow: 0 0 15px #ffff00; } /* المركز الأصفر */
+
+        /* تأثير العمق (جوا تفوت) */
+        .depth-style div {
+            box-shadow: inset 3px 3px 6px rgba(0,0,0,0.35), inset -2px -2px 5px rgba(255,255,255,0.1);
+        }
+
+        /* تأثير الصعود ثلاثي الأبعاد (الهرم البارز) */
+        .3d-perspective {
+            perspective: 800px;
+        }
+        .3d-perspective .layer-1 { transform: translateZ(0px); box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .3d-perspective div { box-shadow: 0 3px 5px rgba(0,0,0,0.3); }
+        .3d-perspective .layer-2 { transform: translateZ(4px); }
+        .3d-perspective .layer-3 { transform: translateZ(8px); }
+        .3d-perspective .layer-4 { transform: translateZ(12px); }
+        .3d-perspective .layer-5 { transform: translateZ(16px); }
+        .3d-perspective .layer-6 { transform: translateZ(20px); }
+        .3d-perspective .layer-7 { transform: translateZ(24px); }
+        .3d-perspective .layer-8 { transform: translateZ(28px); }
+        .3d-perspective .layer-9 { transform: translateZ(32px); }
+        .3d-perspective .layer-10 { transform: translateZ(36px); }
+
+        /* تأثير النبض الحركي للمستقبل */
+        .pulse-style div {
+            animation: pulseMotion 3s infinite ease-in-out alternate;
+        }
+        @keyframes pulseMotion {
+            0% { transform: scale(0.97); }
+            100% { transform: scale(1.03); }
+        }
+
+        .art-card p.desc {
+            font-size: 0.95rem;
+            margin-top: 20px;
+            margin-bottom: 0;
+            color: #e0d5ff;
+            text-align: center;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>مختبر ابتكارات المربعات الهندسية</h1>
+    <p class="intro">تأليف واختراع أصلي بقلم: <strong>صالح</strong>. يوضح هذا المعرض البرمجي التفاعلي كيف تتحول الألوان والمربعات إلى أبعاد بصرية وعمق لانهائي دون أي صور خارجية.</p>
+
+    <div class="gallery">
+
+        <!-- التصميم الأول -->
+        <div class="art-card">
+            <h3>1. نفق العمق (جوا تفوت)</h3>
+            <div class="square-generator depth-style">
+                <div class="layer-1"><div class="layer-2"><div class="layer-3"><div class="layer-4"><div class="layer-5"><div class="layer-6"><div class="layer-7"><div class="layer-8"><div class="layer-9"><div class="layer-10"></div></div></div></div></div></div></div></div></div></div>
+            </div>
+            <p class="desc">الأساس الفني من رسمة صالح؛ حيث تتدخل الظلال لتوحي للعين بالدخول المستمر نحو المركز الأصفر الحاد.</p>
+        </div>
+
+        <!-- التصميم الثاني -->
+        <div class="art-card">
+            <h3>2. الهرم المدرج (صاعد لأعلى)</h3>
+            <div class="square-generator 3d-perspective">
+                <div class="layer-1"><div class="layer-2"><div class="layer-3"><div class="layer-4"><div class="layer-5"><div class="layer-6"><div class="layer-7"><div class="layer-8"><div class="layer-9"><div class="layer-10"></div></div></div></div></div></div></div></div></div></div>
+            </div>
+            <p class="desc">تطبيق البعد الثالث الرقمي؛ حيث تبرز المربعات وتصعد للأعلى متجهة نحو عين الناظر طبقة تلو الأخرى.</p>
+        </div>
+
+        <!-- التصميم الثالث -->
+        <div class="art-card">
+            <h3>3. النبض اللانهائي (مستقبل الفن الحركي)</h3>
+            <div class="square-generator pulse-style">
+                <div class="layer-1"><div class="layer-2"><div class="layer-3"><div class="layer-4"><div class="layer-5"><div class="layer-6"><div class="layer-7"><div class="layer-8"><div class="layer-9"><div class="layer-10"></div></div></div></div></div></div></div></div></div></div>
+            </div>
+            <p class="desc">نموذج حي يتنفس ويتحرك تلقائياً ليشرح للطلاب كيفية دمج الأنماط الهندسية الثابتة بالحركة المستمرة.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
